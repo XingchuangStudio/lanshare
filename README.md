@@ -8,41 +8,38 @@
 - **跨设备互传**：Android / Windows / Linux 三端互通
 - **自动发现**：基于局域网广播，自动识别同网段设备
 - **多文件并发**：支持批量选择、断点续传
-- **无广告无后台**：轻量、纯净、即用即走
+- **连接保活**：应用层心跳 + 断线自动重连，后台保持连接
+- **消息提醒**：后台或其他页面收到文字/文件时弹出通知
 
 ## 下载安装
 
-- **Android APK**：[点此下载](https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.2/LANShare-v1.1.2-android.apk)（v1.1.2，约 4.36 MB）
-- **Windows 版**：[点此下载](https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.2/LANShare-v1.1.2-windows.exe)（v1.1.2，约 43.29 MB）
-- **Linux x64 版**：[点此下载](https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.2/LANShare-v1.1.2-linux-x64.tar.gz)（v1.1.2，约 36.36 MB，带桌面快捷方式）
+- **Android APK**：[点此下载](https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.5/LANShare-v1.1.5-android.apk)（v1.1.5，约 4.37 MB）
+- **Windows 版**：[点此下载](https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.5/LANShare-v1.1.5-windows.exe)（v1.1.5，约 43.29 MB）
+- **Linux x64 版**：[点此下载](https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.5/LANShare-v1.1.5-linux-x64.tar.gz)（v1.1.5，约 36.36 MB，带桌面快捷方式）
 - 或在本仓库 Releases 中获取历史版本
 
 > 安装时如提示"未知来源"，请在系统设置中允许浏览器安装应用。
 
 ## 源码
 
-源码打包在 `lanshare-src.zip` 中，包含完整 Android 工程：
+源码打包在 `lanshare-src.zip` 中，包含 Windows / Android / iOS 三端工程：
 
-- Kotlin 源码（`app/src/main/java/com/lanshare/app/`）
-- 资源文件（布局、图标、字符串）
-- Gradle 构建脚本
+- Windows / Linux：C#（.NET 8 / Avalonia）源码，目录 `Windows/`
+- Android：Kotlin 源码，目录 `Android/`
+- iOS：SwiftUI 源码，目录 `iOS/`
 
 ## 本地构建
 
-需要 JDK 11 与 Android SDK 33：
-
-```bash
-./gradlew assembleRelease
-```
-
-产物在 `app/build/outputs/apk/release/`。
+- **Android**：需要 JDK 11 与 Android SDK 33，在 `Android/` 目录执行 `./gradlew assembleRelease`，产物在 `app/build/outputs/apk/release/`
+- **Windows / Linux**：需要 .NET 8 SDK，在 `Windows/` 目录使用 `dotnet publish` 发布对应 RID 的单文件
+- **iOS**：使用 Xcode 打开 `iOS/LANShare.xcodeproj` 构建
 
 ## 技术栈
 
-- Kotlin + 标准 Android SDK
-- 基于 WifiP2p / UDP 广播做设备发现
-- 自建 TCP 协议做文件传输
-- 前台服务维持长连接
+- Android：Kotlin + 标准 Android SDK，基于 UDP 广播设备发现、自建 TCP 协议传输
+- Windows / Linux：C# / .NET 8 / Avalonia 桌面框架
+- iOS：SwiftUI
+- 前台服务 / 心跳保活维持长连接
 
 ## 许可
 
