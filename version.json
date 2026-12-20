@@ -4,9 +4,9 @@
   "changelog": "1. 修复检查更新提示“未能连接到更新服务器”的问题：版本清单改为 GitHub raw 与 jsDelivr CDN 多源自动回退，提升网络可达性；\n2. 增强连接稳定性：应用层心跳保活与断线自动重连，切换页面、选择文件、切后台时不易断开；\n3. 后台保活：安卓前台服务持 WakeLock，后台保持连接不中断；\n4. 消息与文件到达提醒：后台或在其他页面时弹出系统通知；\n5. 三端界面排版、气泡与按钮样式优化。",
   "downloadPage": "https://github.com/XingchuangStudio/lanshare/releases/latest",
   "downloads": {
-    "windows": "https://github.com/XingchuangStudio/lanshare/releases/latest",
-    "linux": "https://github.com/XingchuangStudio/lanshare/releases/latest",
-    "android": "https://github.com/XingchuangStudio/lanshare/releases/latest",
+    "windows": "https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.5/LANShare-v1.1.5-windows.exe",
+    "linux": "https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.5/LANShare-v1.1.5-linux-x64.tar.gz",
+    "android": "https://github.com/XingchuangStudio/lanshare/releases/download/v1.1.5/LANShare-v1.1.5-android.apk",
     "ios": "https://github.com/XingchuangStudio/lanshare/releases/latest"
   }
 }
